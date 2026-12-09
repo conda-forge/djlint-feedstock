@@ -1,5 +1,5 @@
 {% set name = "djlint" %}
-{% set version = "1.54.5" %}
+{% set version = "1.54.8" %}
 
 package:
   name: {{ name|lower }}
@@ -7,7 +7,7 @@ package:
 
 source:
   url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/djlint-{{ version }}.tar.gz
-  sha256: 64487151b0cf2b764f2711f9e7aebf05f6cbf98f63632c66a9ced874b3d77a4f
+  sha256: 87ea4b572cf0d3dbb44877f6cf2c00c76911ddf495c61c86a38a7d14a99169e4
 
 build:
   entry_points:
