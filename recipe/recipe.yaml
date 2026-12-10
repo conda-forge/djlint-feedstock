@@ -1,0 +1,61 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: djlint
+  version: "1.54.8"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/d/djlint/djlint-${{ version }}.tar.gz
+  sha256: 87ea4b572cf0d3dbb44877f6cf2c00c76911ddf495c61c86a38a7d14a99169e4
+
+build:
+  number: 1
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+  python:
+    entry_points:
+      - djlint = djlint._cli:main
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - hatchling
+    - pip
+  run:
+    - python >=${{ python_min }}
+    - typing_extensions >=4.4.0
+    - click >=8.2.0
+    - cssbeautifier >=1.13.0
+    - jsbeautifier >=1.13.0
+    - json5 >=0.10.0
+    - pathspec >=0.9.0
+    - pyyaml >=5.1
+    - regex >=2020.10.22
+
+tests:
+  - python:
+      imports:
+        - djlint
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+    script:
+      - djlint --help
+
+about:
+  summary: HTML template linter and formatter (Django, Jinja, Twig, Nunjucks, Handlebars, Mustache, Liquid, Go templates, Angular, Tera, Askama, Mako)
+  license: GPL-3.0-or-later
+  license_file: LICENSE
+  homepage: https://github.com/djlint/djLint
+  documentation: https://djlint.com
+  repository: https://github.com/djlint/djLint
+
+extra:
+  recipe-maintainers:
+    - rxm7706

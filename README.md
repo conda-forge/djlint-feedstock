@@ -11,7 +11,7 @@ Summary: HTML template linter and formatter (Django, Jinja, Twig, Nunjucks, Hand
 
 Development: https://github.com/djlint/djLint
 
-Documentation: https://djlint.com
+Documentation: https://djlint.com/
 
 Current build status
 ====================
