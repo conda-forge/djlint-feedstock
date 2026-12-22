@@ -3,7 +3,7 @@ schema_version: 1
 
 context:
   name: djlint
-  version: "1.54.9"
+  version: "1.54.10"
 
 package:
   name: ${{ name|lower }}
@@ -11,7 +11,7 @@ package:
 
 source:
   url: https://files.pythonhosted.org/packages/source/d/djlint/djlint-${{ version }}.tar.gz
-  sha256: 6bad4d137a654c4aa1b7cfc9badb9dc040b7b1446475a550627b0905e4d3eed2
+  sha256: 41ae05e005eaf36b811fe88c429d6e6948e46cc08e5da3aa140be13514c90595
 
 build:
   number: 0
@@ -28,7 +28,6 @@ requirements:
     - pip
   run:
     - python >=${{ python_min }}
-    - typing_extensions >=4.4.0
     - click >=8.2.0
     - cssbeautifier >=1.13.0
     - jsbeautifier >=1.13.0
@@ -36,7 +35,6 @@ requirements:
     - pathspec >=0.9.0
     - pyyaml >=5.1
     - regex >=2020.10.22
-
 tests:
   - python:
       imports:
