@@ -3,7 +3,7 @@ schema_version: 1
 
 context:
   name: djlint
-  version: "1.54.21"
+  version: "1.54.22"
 
 package:
   name: ${{ name|lower }}
@@ -11,7 +11,7 @@ package:
 
 source:
   url: https://files.pythonhosted.org/packages/source/d/djlint/djlint-${{ version }}.tar.gz
-  sha256: 5200bac356f1cbdfc6ac1c1dca4a7ea8942248299a99592faf525b191652692e
+  sha256: 4b46b69d42a32bb914edc15e4c5258e52c27d73ceab9404dc95e409dfffd6965
 
 build:
   number: 0
